@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Letters · Master Tour</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #f6f1e7;
+      --ink-soft: rgba(246, 241, 231, .62);
+      --ink-faint: rgba(246, 241, 231, .32);
+      --red: #e02c2c;
+      --red-deep: #8c1414;
+      --kraft: #b59367;
+      --paper: #f4ecdc;
+      --stage: #0b0807;
+      --font-display: 'Bebas Neue', sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+      --font-letter: 'Newsreader', Georgia, serif;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      background: var(--stage);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      min-height: 100vh;
+      background-image:
+        radial-gradient(80% 60% at 50% 0%, rgba(60,30,18,.55) 0%, transparent 60%),
+        url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='3'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .08 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    }
+
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 72px 32px 96px; }
+
+    header.hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: end;
+      gap: 32px;
+      border-bottom: 1px solid rgba(246,241,231,.08);
+      padding-bottom: 32px;
+    }
+    header.hero > div:first-child { min-width: 0; }
+    @media (max-width: 980px) {
+      header.hero { grid-template-columns: 1fr; align-items: start; gap: 18px; }
+      .hero .meta { text-align: left; order: -1; }
+    }
+    .mark {
+      display:flex; align-items:center; gap: 14px; color: var(--ink-soft);
+      font-family: var(--font-mono); font-size: 11px; letter-spacing: .18em; text-transform: uppercase;
+    }
+    .mark .logo { height: 30px; width: auto; display: block; }
+    .mark .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--red); box-shadow: 0 0 14px var(--red); }
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(48px, 7.4vw, 104px);
+      letter-spacing: .01em;
+      line-height: .92;
+      margin: 24px 0 8px;
+      color: var(--ink);
+    }
+    h1 em { font-style: normal; color: var(--red); }
+    .tagline {
+      font-family: var(--font-letter);
+      font-style: italic;
+      font-size: clamp(18px, 2vw, 22px);
+      color: var(--ink-soft);
+      max-width: 540px;
+      margin: 0;
+    }
+    .hero .meta {
+      text-align: right;
+      font-family: var(--font-mono);
+      font-size: 10.5px; letter-spacing: .18em; color: var(--ink-faint);
+      text-transform: uppercase;
+    }
+    .hero .meta b { color: var(--ink); display: block; margin-bottom: 4px; font-size: 12px; }
+
+    section { margin-top: 64px; }
+    .section-head {
+      display: flex; align-items: baseline; gap: 18px; margin-bottom: 22px;
+      border-bottom: 1px dashed rgba(246,241,231,.12);
+      padding-bottom: 14px;
+    }
+    .section-head h2 {
+      font-family: var(--font-display);
+      font-size: 36px; letter-spacing: .04em; margin: 0; color: var(--ink);
+    }
+    .section-head .label {
+      font-family: var(--font-mono);
+      font-size: 10px; letter-spacing: .22em; color: var(--ink-faint); text-transform: uppercase;
+    }
+    .section-head .label b { color: var(--red); margin-right: 6px; }
+
+    /* Letter cards */
+    .letters {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+    .letter-card {
+      position: relative;
+      background:
+        linear-gradient(180deg, var(--paper) 0%, #ead9b8 100%);
+      color: #241c16;
+      border-radius: 4px;
+      padding: 20px 22px 18px;
+      text-decoration: none;
+      display: block;
+      overflow: hidden;
+      min-height: 240px;
+      box-shadow: 0 12px 28px rgba(0,0,0,.4);
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+    .letter-card:hover { transform: translateY(-4px) rotate(-.6deg); box-shadow: 0 20px 40px rgba(0,0,0,.5); }
+    .letter-card .corner {
+      position: absolute; top: 0; right: 0; width: 56px; height: 56px;
+      background: linear-gradient(225deg, transparent 49%, var(--red) 50%);
+      opacity: .9;
+    }
+    .letter-card .stamp {
+      position: absolute; top: 14px; right: 14px;
+      width: 36px; height: 48px;
+      background: linear-gradient(180deg, var(--red), var(--red-deep));
+      color: var(--paper);
+      display:flex; align-items:center; justify-content:center;
+      padding: 4px;
+      border: 1px dashed rgba(255,255,255,.45);
+      transform: rotate(3deg);
+      z-index: 1;
+    }
+    .letter-card .stamp svg { width: 100%; color: var(--paper); }
+    .letter-card .from {
+      font-family: var(--font-mono); font-size: 9.5px; letter-spacing: .18em;
+      color: rgba(36,28,22,.5); text-transform: uppercase; margin-top: 24px;
+    }
+    .letter-card .to-label {
+      font-family: var(--font-mono); font-size: 10px; letter-spacing: .16em;
+      color: rgba(36,28,22,.4); text-transform: uppercase; margin-top: 14px;
+    }
+    .letter-card .to-name {
+      font-family: var(--font-display);
+      font-size: 56px; letter-spacing: .02em; line-height: .95;
+      margin: 4px 0 0; color: #241c16;
+    }
+    .letter-card .to-name .emoji { font-size: 28px; vertical-align: super; margin-left: 4px; }
+    .letter-card .meta {
+      position: absolute; left: 22px; right: 22px; bottom: 16px;
+      display:flex; align-items:center; justify-content: space-between;
+      font-family: var(--font-mono); font-size: 9.5px; letter-spacing: .14em;
+      color: rgba(36,28,22,.5); text-transform: uppercase;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(36,28,22,.2);
+    }
+    .letter-card .meta .cta { color: var(--red); font-weight: 600; }
+    .letter-card .postmark {
+      position: absolute; bottom: 56px; right: 18px;
+      width: 64px; height: 64px;
+      border: 1.5px solid rgba(36,28,22,.55);
+      border-radius: 50%;
+      display:flex; align-items:center; justify-content:center; text-align:center;
+      font-family: var(--font-mono); font-size: 7.5px; letter-spacing: .14em;
+      color: rgba(36,28,22,.6);
+      transform: rotate(-12deg);
+      mix-blend-mode: multiply; opacity: .55;
+      line-height: 1.2;
+    }
+    .letter-card .postmark::before, .letter-card .postmark::after {
+      content:""; position:absolute; left: -22%; right:-22%; height:1.5px; background: rgba(36,28,22,.5);
+    }
+    .letter-card .postmark::before { top: 38%; }
+    .letter-card .postmark::after  { bottom: 38%; }
+
+    /* Direction tiles */
+    .dirs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .dir-card {
+      position: relative;
+      border-radius: 8px;
+      overflow: hidden;
+      aspect-ratio: 4/3;
+      text-decoration: none;
+      color: var(--ink);
+      border: 1px solid rgba(246,241,231,.08);
+      display:flex; flex-direction:column; justify-content: flex-end;
+      transition: transform .25s ease, border-color .25s ease;
+    }
+    .dir-card:hover { transform: translateY(-3px); border-color: rgba(224,44,44,.5); }
+    .dir-thumb {
+      position: absolute; inset: 0;
+      overflow: hidden;
+    }
+    .dir-info {
+      position: relative; z-index: 2;
+      padding: 16px 20px;
+      background: linear-gradient(180deg, transparent 0%, rgba(0,0,0,.85) 90%);
+    }
+    .dir-info h3 {
+      font-family: var(--font-display); font-size: 28px; letter-spacing: .04em;
+      margin: 0; color: var(--ink);
+    }
+    .dir-info p {
+      font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .12em;
+      color: var(--ink-soft); margin: 6px 0 0; text-transform: uppercase;
+    }
+    .dir-info .switch {
+      margin-top: 12px;
+      display:flex; gap: 4px; flex-wrap: wrap;
+    }
+    .dir-info .switch a {
+      font-family: var(--font-mono); font-size: 10px; letter-spacing: .14em;
+      padding: 4px 8px; border: 1px solid rgba(246,241,231,.2); border-radius: 3px;
+      color: var(--ink); text-decoration: none; text-transform: uppercase;
+    }
+    .dir-info .switch a:hover { background: var(--red); border-color: var(--red); }
+
+    /* Thumbnails — simple CSS art per direction */
+    .thumb-spotlights {
+      background: radial-gradient(120% 90% at 50% 40%, rgba(60,30,18,.55) 0%, transparent 60%), linear-gradient(180deg, #0a0706 0%, #110b09 100%);
+    }
+    .thumb-spotlights::before, .thumb-spotlights::after {
+      content:""; position:absolute; top:-20%; width: 40%; height: 130%;
+      background: linear-gradient(180deg, rgba(255,236,200,.6) 0%, rgba(255,236,200,0) 70%);
+      filter: blur(8px); mix-blend-mode: screen;
+    }
+    .thumb-spotlights::before { left: 6%; transform: rotate(20deg); clip-path: polygon(40% 0, 60% 0, 80% 100%, 20% 100%); }
+    .thumb-spotlights::after { right: 6%; transform: rotate(-20deg); clip-path: polygon(40% 0, 60% 0, 80% 100%, 20% 100%); }
+    .thumb-spotlights .env {
+      position:absolute; left:50%; top:55%; transform: translate(-50%, -50%) rotate(-2deg);
+      width: 42%; aspect-ratio: 16/10;
+      background: linear-gradient(180deg, #f4ecdc, #ead9b8);
+      border-radius: 3px; box-shadow: 0 12px 24px rgba(0,0,0,.5);
+    }
+    .thumb-spotlights .env::after {
+      content:""; position:absolute; left:0; right:0; top:0; height: 60%;
+      background: linear-gradient(180deg, #f0e3c7, #ead9b8);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+    }
+
+    .thumb-marquee {
+      background: linear-gradient(180deg, #1a120c, #0b0807);
+    }
+    .thumb-marquee::before {
+      content:""; position:absolute; inset: 18%;
+      border-radius: 6px;
+      border: 2px solid rgba(255,210,140,.18);
+      box-shadow: 0 0 32px rgba(255,180,80,.25) inset;
+    }
+    .thumb-marquee .bulbs {
+      position:absolute; inset: 16%;
+    }
+    .thumb-marquee .env {
+      position:absolute; left:50%; top:50%; transform: translate(-50%, -50%);
+      width: 42%; aspect-ratio: 16/10;
+      background: linear-gradient(180deg, #f4ecdc, #ead9b8);
+      border-radius: 3px; box-shadow: 0 12px 24px rgba(0,0,0,.5);
+    }
+
+    .thumb-curtain {
+      background: radial-gradient(80% 60% at 50% 40%, #5a0f0f 0%, #2a0606 80%);
+    }
+    .thumb-curtain::before, .thumb-curtain::after {
+      content:""; position:absolute; top:0; bottom:0; width:34%;
+      background: repeating-linear-gradient(90deg, rgba(0,0,0,.32) 0 2px, transparent 2px 16px), linear-gradient(180deg, #6a0e0e, #3a0707);
+    }
+    .thumb-curtain::before { left: 0; box-shadow: inset -10px 0 20px rgba(0,0,0,.6); }
+    .thumb-curtain::after  { right: 0; box-shadow: inset 10px 0 20px rgba(0,0,0,.6); }
+    .thumb-curtain .env {
+      position:absolute; left:50%; top:55%; transform: translate(-50%, -50%);
+      width: 30%; aspect-ratio: 16/10;
+      background: linear-gradient(180deg, #f4ecdc, #ead9b8);
+      border-radius: 3px; box-shadow: 0 12px 24px rgba(0,0,0,.5);
+    }
+
+    /* Bulbs for marquee thumb */
+    .bulb-dot {
+      position:absolute; width: 5px; height: 5px; border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #fff7c8, #ffe28a);
+      box-shadow: 0 0 6px rgba(255,200,90,.85);
+      transform: translate(-50%,-50%);
+    }
+
+    /* Share table */
+    .links {
+      margin-top: 20px;
+      border: 1px solid rgba(246,241,231,.08);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .link-row {
+      display: grid; grid-template-columns: 120px 1fr auto; gap: 20px;
+      align-items: center;
+      padding: 14px 18px;
+      border-bottom: 1px solid rgba(246,241,231,.06);
+      font-family: var(--font-mono); font-size: 12px; color: var(--ink-soft);
+    }
+    .link-row:last-child { border-bottom: 0; }
+    .link-row .who {
+      color: var(--ink); font-family: var(--font-display);
+      font-size: 22px; letter-spacing: .04em;
+    }
+    .link-row .url {
+      color: var(--ink-soft); font-family: var(--font-mono); font-size: 11.5px;
+      white-space: nowrap; overflow:hidden; text-overflow: ellipsis;
+    }
+    .link-row .url a { color: inherit; text-decoration: none; }
+    .link-row .url a:hover { color: var(--red); }
+    .link-row .copy {
+      appearance: none; border: 1px solid rgba(246,241,231,.2);
+      background: transparent; color: var(--ink); font-family: var(--font-mono);
+      font-size: 10px; letter-spacing: .14em; padding: 6px 10px; border-radius: 3px;
+      cursor: pointer; text-transform: uppercase;
+    }
+    .link-row .copy:hover { background: var(--red); border-color: var(--red); }
+    .link-row .copy.ok { background: #3a8f6f; border-color: #3a8f6f; }
+
+    .project-url {
+      display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center;
+      padding: 14px 18px; margin-bottom: 14px;
+      border: 1px dashed rgba(246,241,231,.18); border-radius: 6px;
+      background: rgba(246,241,231,.02);
+    }
+    .project-url label {
+      font-family: var(--font-mono); font-size: 10px; letter-spacing: .18em;
+      color: var(--ink-faint); text-transform: uppercase;
+    }
+    .project-url input {
+      appearance: none; width: 100%; background: transparent; border: 0;
+      color: var(--ink); font-family: var(--font-mono); font-size: 12px;
+      padding: 6px 0; outline: none;
+      border-bottom: 1px solid rgba(246,241,231,.14);
+    }
+    .project-url input:focus { border-bottom-color: var(--red); }
+    .project-url .hint {
+      font-family: var(--font-mono); font-size: 9.5px; letter-spacing: .14em;
+      color: var(--ink-faint); text-transform: uppercase;
+    }
+    .project-url .hint.ok { color: #6dd0a7; }
+    @media (max-width: 720px) {
+      .project-url { grid-template-columns: 1fr; }
+    }
+
+    footer {
+      margin-top: 80px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(246,241,231,.08);
+      font-family: var(--font-mono); font-size: 10px; letter-spacing: .18em;
+      color: var(--ink-faint); text-transform: uppercase;
+      display:flex; justify-content: space-between; align-items: center;
+    }
+    @media (max-width: 720px) {
+      .wrap { padding: 40px 20px 60px; }
+      header.hero { grid-template-columns: 1fr; }
+      .hero .meta { text-align: left; }
+      .link-row { grid-template-columns: 80px 1fr; }
+      .link-row .copy { grid-column: 2; justify-self: end; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div>
+        <div class="mark">
+          <span class="dot"></span>
+          <img src="assets/master-tour-logo-darkmode.png" alt="Master Tour" class="logo" />
+          <span>· LETTERS · BACKSTAGE</span>
+        </div>
+        <h1>Four <em>letters</em>,<br/>one envelope each.</h1>
+        <p class="tagline">A note for Sam, Patrick, Michael, and Chris — sealed, stamped, and waiting on a quiet stage.</p>
+      </div>
+      <div class="meta">
+        <b id="todayDate"></b>
+        From the desk<br/>of <span id="signedAs">____</span>
+      </div>
+    </header>
+
+    <section>
+      <div class="section-head">
+        <h2>The letters</h2>
+        <span class="label"><b>01</b> Personalized · click to open</span>
+      </div>
+      <div class="letters" id="letterGrid"></div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>Three directions</h2>
+        <span class="label"><b>02</b> Same letter, different opening</span>
+      </div>
+      <div class="dirs">
+        <a href="letter.html?to=sam&style=spotlights" class="dir-card">
+          <div class="dir-thumb thumb-spotlights"><div class="env"></div></div>
+          <div class="dir-info">
+            <h3>Spotlights</h3>
+            <p>Concert hall · beams converge</p>
+            <div class="switch">
+              <a href="letter.html?to=sam&style=spotlights">Sam</a>
+              <a href="letter.html?to=patrick&style=spotlights">Patrick</a>
+              <a href="letter.html?to=michael&style=spotlights">Michael</a>
+              <a href="letter.html?to=chris&style=spotlights">Chris</a>
+            </div>
+          </div>
+        </a>
+        <a href="letter.html?to=sam&style=marquee" class="dir-card">
+          <div class="dir-thumb thumb-marquee">
+            <div class="bulbs" id="marqueeBulbs"></div>
+            <div class="env"></div>
+          </div>
+          <div class="dir-info">
+            <h3>Marquee</h3>
+            <p>Theater bulbs · chase lights</p>
+            <div class="switch">
+              <a href="letter.html?to=sam&style=marquee">Sam</a>
+              <a href="letter.html?to=patrick&style=marquee">Patrick</a>
+              <a href="letter.html?to=michael&style=marquee">Michael</a>
+              <a href="letter.html?to=chris&style=marquee">Chris</a>
+            </div>
+          </div>
+        </a>
+        <a href="letter.html?to=sam&style=curtain" class="dir-card">
+          <div class="dir-thumb thumb-curtain"><div class="env"></div></div>
+          <div class="dir-info">
+            <h3>Curtain</h3>
+            <p>Velvet drapes · grand reveal</p>
+            <div class="switch">
+              <a href="letter.html?to=sam&style=curtain">Sam</a>
+              <a href="letter.html?to=patrick&style=curtain">Patrick</a>
+              <a href="letter.html?to=michael&style=curtain">Michael</a>
+              <a href="letter.html?to=chris&style=curtain">Chris</a>
+            </div>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>Direct links</h2>
+        <span class="label"><b>03</b> Share one per teammate</span>
+      </div>
+      <div class="project-url">
+        <label for="projectUrlInput">Project URL</label>
+        <input id="projectUrlInput" type="url" placeholder="https://claude.ai/projects/&hellip;  (paste your shared project URL)" />
+        <span class="hint" id="projectUrlHint">Paste once · saved locally</span>
+      </div>
+      <div class="links" id="linksTable"></div>
+    </section>
+
+    <footer>
+      <span>MT · DAY SHEET № <span id="footRef"></span></span>
+      <span>Crafted with care</span>
+    </footer>
+  </div>
+
+  <script src="data/letters.js"></script>
+  <script>
+    // Date
+    const d = new Date();
+    document.getElementById('todayDate').textContent = d.toLocaleDateString('en-US', { weekday:'short', month:'short', day:'numeric', year:'numeric' }).toUpperCase();
+    document.getElementById('footRef').textContent = String(Math.floor(Math.random()*9000 + 1000));
+
+    // From name (persisted)
+    try {
+      const saved = localStorage.getItem('mt_letter_from');
+      if (saved) document.getElementById('signedAs').textContent = saved;
+    } catch(_){}
+
+    // Project URL — used to build per-teammate deep links
+    const projectUrlInput = document.getElementById('projectUrlInput');
+    const projectUrlHint = document.getElementById('projectUrlHint');
+    let projectUrl = '';
+    try { projectUrl = localStorage.getItem('mt_project_url') || ''; } catch(_){}
+    if (projectUrl) {
+      projectUrlInput.value = projectUrl;
+      projectUrlHint.textContent = 'Saved · links live';
+      projectUrlHint.classList.add('ok');
+    }
+    function buildShareUrl(key) {
+      if (!projectUrl) return `${key}.html`;
+      const base = projectUrl.split('#')[0].replace(/([?&])file=[^&]*&?/, '$1').replace(/[?&]$/, '');
+      const sep = base.includes('?') ? '&' : '?';
+      return `${base}${sep}file=${encodeURIComponent(key + '.html')}`;
+    }
+    function refreshLinks() {
+      document.querySelectorAll('.link-row').forEach(row => {
+        const key = row.dataset.key;
+        const u = buildShareUrl(key);
+        const a = row.querySelector('.url a');
+        const b = row.querySelector('.copy');
+        a.href = u; a.textContent = u;
+        b.dataset.url = u;
+      });
+    }
+    projectUrlInput.addEventListener('input', () => {
+      projectUrl = projectUrlInput.value.trim();
+      try { localStorage.setItem('mt_project_url', projectUrl); } catch(_){}
+      if (projectUrl) {
+        projectUrlHint.textContent = 'Saved · links live';
+        projectUrlHint.classList.add('ok');
+      } else {
+        projectUrlHint.textContent = 'Paste once · saved locally';
+        projectUrlHint.classList.remove('ok');
+      }
+      refreshLinks();
+    });
+
+    // Letter cards
+    const stampSvg = `<svg viewBox="88 90 446 242" xmlns="http://www.w3.org/2000/svg" fill="currentColor"><path opacity=".55" d="M327.91,203.62c-33.66-35.55-88.42-35.55-122.06,0l-115.26,121.76c-1.9,2.01-.48,5.32,2.29,5.32h53.12c3.46,0,6.77-1.42,9.15-3.94l83.63-88.35c15.5-16.37,40.71-16.37,56.21,0l17.98,18.99,32.93-34.79-17.98-18.99Z"/><path d="M312.96,257.4l-64.35,67.98c-1.9,2.01-.48,5.32,2.29,5.32h53.12c3.46,0,6.77-1.42,9.15-3.94l32.72-34.57-32.82-34.67-.11-.12Z"/><path d="M363.86,203.62l-17.98,18.99.18.19,32.76,34.6,17.97-18.99c14.47-15.28,37.41-16.29,53-3.02l-51.2-54.05c-12.71,4.27-24.67,11.65-34.73,22.28Z"/><path d="M482.26,200.11l-99.9-105.48c-2.38-2.51-5.69-3.94-9.15-3.94h-53.15c-2.77,0-4.19,3.31-2.29,5.32l80.82,85.32c28.3-9.52,60.3-3.24,83.66,18.78Z"/></svg>`;
+
+    const grid = document.getElementById('letterGrid');
+    const linksTable = document.getElementById('linksTable');
+
+    Object.entries(window.LETTERS).forEach(([key, l]) => {
+      const card = document.createElement('a');
+      card.href = `${key}.html`;
+      card.className = 'letter-card';
+      card.innerHTML = `
+        <div class="corner"></div>
+        <div class="stamp">${stampSvg}</div>
+        <div class="from">From the desk of <span id="cardFrom_${key}">____</span></div>
+        <div class="to-label">To</div>
+        <h3 class="to-name">${l.name} <span class="emoji">${l.emoji}</span></h3>
+        <div class="postmark">MASTER<br/>TOUR<br/>· ${d.toLocaleDateString('en-US',{month:'short',day:'2-digit'}).toUpperCase()} ·</div>
+        <div class="meta">
+          <span>${l.venue}</span>
+          <span class="cta">OPEN →</span>
+        </div>
+      `;
+      grid.appendChild(card);
+
+      try {
+        const saved = localStorage.getItem('mt_letter_from');
+        if (saved) card.querySelector(`#cardFrom_${key}`).textContent = saved;
+      } catch(_){}
+
+      // Links table row
+      const row = document.createElement('div');
+      row.className = 'link-row';
+      row.dataset.key = key;
+      const url = buildShareUrl(key);
+      row.innerHTML = `
+        <div class="who">${l.name}</div>
+        <div class="url"><a href="${url}" target="_blank" rel="noopener">${url}</a></div>
+        <button class="copy" data-url="${url}">Copy link</button>
+      `;
+      linksTable.appendChild(row);
+    });
+
+    // Copy to clipboard
+    linksTable.addEventListener('click', (e) => {
+      const btn = e.target.closest('.copy'); if (!btn) return;
+      navigator.clipboard?.writeText(btn.dataset.url).then(() => {
+        const orig = btn.textContent;
+        btn.textContent = 'Copied!';
+        btn.classList.add('ok');
+        setTimeout(() => { btn.textContent = orig; btn.classList.remove('ok'); }, 1500);
+      });
+    });
+
+    // Marquee thumbnail bulb dots
+    const mb = document.getElementById('marqueeBulbs');
+    if (mb) {
+      const positions = [];
+      for (let i = 0; i <= 10; i++) {
+        positions.push({ x: (i / 10) * 100, y: 0 });
+        positions.push({ x: (i / 10) * 100, y: 100 });
+      }
+      for (let j = 1; j < 7; j++) {
+        positions.push({ x: 0, y: (j / 7) * 100 });
+        positions.push({ x: 100, y: (j / 7) * 100 });
+      }
+      positions.forEach((p) => {
+        const s = document.createElement('span');
+        s.className = 'bulb-dot';
+        s.style.left = `${p.x}%`;
+        s.style.top = `${p.y}%`;
+        s.style.opacity = 0.4 + Math.random() * 0.6;
+        mb.appendChild(s);
+      });
+    }
+  </script>
+</body>
+</html>
